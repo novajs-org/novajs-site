@@ -40,13 +40,19 @@ function Stage(props: { demo: Demo }) {
   let fade: ReturnType<typeof setTimeout> | undefined;
 
   // The browser's own mutation records say which text changed.
+  let textChanged = new Set<Element>();
+  const collect = (records: MutationRecord[]) => {
+    for (const { target } of records) {
+      const el = target instanceof Element ? target : target.parentElement;
+      if (el) textChanged.add(el);
+    }
+  };
+
   const settle = () => {
     queued = 0;
-    const changed = new Set<Element>();
-    for (const { target } of watcher!.takeRecords()) {
-      const el = target instanceof Element ? target : target.parentElement;
-      if (el) changed.add(el);
-    }
+    collect(watcher!.takeRecords());
+    const changed = textChanged;
+    textChanged = new Set();
     setLit(linesRun);
     setComponents(bodies);
     setReport({ lines: linesRun.size, texts: changed.size });
@@ -69,7 +75,7 @@ function Stage(props: { demo: Demo }) {
   });
 
   onSettled(() => {
-    watcher = new MutationObserver(() => {});
+    watcher = new MutationObserver(collect);
     watcher.observe(result, { characterData: true, childList: true, subtree: true });
     return () => {
       watcher?.disconnect();
