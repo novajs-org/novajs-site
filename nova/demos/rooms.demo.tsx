@@ -8,8 +8,6 @@ export default function Rooms() {
     { name: "Studio", degrees: 21 }
   ]);
 
-  const warm = room => setRooms(() => { room.degrees++; });
-
   return (
     <ul class="demo">
       <For each={rooms}>
@@ -17,7 +15,12 @@ export default function Rooms() {
           <li>
             <span>{room.name}</span>
             <output>{room.degrees}</output>
-            <button onClick={() => warm(room)}>Warm up</button>
+            <button
+              aria-label={"Warm up " + room.name}
+              onClick={() => setRooms(() => { room.degrees++; })}
+            >
+              Warm up
+            </button>
           </li>
         )}
       </For>
