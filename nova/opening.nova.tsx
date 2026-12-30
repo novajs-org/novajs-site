@@ -51,7 +51,7 @@ function createStars(count: number, small: boolean): Star[] {
     .sort(across)
     .map((sky, i) => {
       // Phones have no empty sky, so there the logo takes the place of the headline.
-      const [x, y, scale] = small ? [0.47, 0.485, 0.44] : [0.55, 0.5, 0.33];
+      const [x, y, scale] = small ? [0.47, 0.485, 0.44] : [0.46, 0.52, 0.33];
       const logo = { x: x + (mark[i].x - 0.5) * scale, y: y + (mark[i].y - 0.55) * scale };
       const style = ({ x, y }: Spot, size: number, glow: number) =>
         `--x:${(x * 100).toFixed(2)};--y:${(y * 100).toFixed(2)};--s:${size.toFixed(2)}px;--o:${glow.toFixed(2)}`;
@@ -74,6 +74,16 @@ function Opening(props: { hero: HTMLElement; tally: { components: number } }) {
   let sky!: HTMLDivElement;
   let canvas!: HTMLCanvasElement;
   let flight!: HTMLCanvasElement;
+  let nightSky!: HTMLDivElement;
+  let nightFade!: HTMLDivElement;
+  let night = 0;
+
+  // Set on three elements directly: a CSS variable on the hero would restyle every star on each scroll frame.
+  const shade = () => {
+    const dim = small ? 0.5 : 0.62;
+    nightSky.style.opacity = nightFade.style.opacity = String(night);
+    sky.parentElement!.style.opacity = String(small && gathered() ? 1 : dim + (1 - dim) * night);
+  };
   let observatory: Observatory | undefined;
 
   // A star is added here whenever its binding runs again, so the readout is measured.
@@ -181,6 +191,7 @@ function Opening(props: { hero: HTMLElement; tally: { components: number } }) {
       setGathered(next);
       for (const star of stars) star.setPlace(next ? star.logoStyle : star.skyStyle);
     });
+    shade();
   };
 
   const toggleLamps = () => {
@@ -205,6 +216,8 @@ function Opening(props: { hero: HTMLElement; tally: { components: number } }) {
           view: openingView,
           onFrame: frames => frames === 1 && hero.setAttribute("data-scene", "live")
         });
+        nightAt = -1;
+        fall();
       } catch {
         // No WebGL: the still picture behind the canvas stays.
       }
@@ -243,6 +256,18 @@ function Opening(props: { hero: HTMLElement; tally: { components: number } }) {
       if (event.pointerType !== "mouse") leave();
     };
 
+    // Scrolling past the opening screen turns dusk into night.
+    const track = hero.parentElement!;
+    let nightAt = -1;
+    const fall = () => {
+      const box = track.getBoundingClientRect();
+      night = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - innerHeight)));
+      if (Math.abs(night - nightAt) < 0.004) return;
+      nightAt = night;
+      shade();
+      observatory?.setTime(night * 0.46);
+    };
+
     const watcher = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
     watcher.observe(hero);
     const idle = setInterval(() => {
@@ -251,6 +276,7 @@ function Opening(props: { hero: HTMLElement; tally: { components: number } }) {
 
     const listening = new AbortController();
     const { signal } = listening;
+    addEventListener("scroll", fall, { passive: true, signal });
     hero.addEventListener("pointermove", move, { signal });
     hero.addEventListener("pointerdown", move, { signal });
     hero.addEventListener("pointerup", lift, { signal });
@@ -271,6 +297,7 @@ function Opening(props: { hero: HTMLElement; tally: { components: number } }) {
 
   return (
     <>
+      <div class="night-sky" ref={nightSky} />
       <div class="stars" aria-hidden="true">
         <div class="stars-box" ref={sky}>
           <For each={stars}>{star => <i style={place(star)} class={{ lit: isLit(star) }} />}</For>
@@ -278,6 +305,7 @@ function Opening(props: { hero: HTMLElement; tally: { components: number } }) {
         <canvas class="flight" ref={flight} />
       </div>
       <canvas class="land" ref={canvas} aria-hidden="true" />
+      <div class="night-fade" ref={nightFade} />
       <div class="panel opening-panel">
         <p class="opening-count">
           <b>{readout().updated.toLocaleString("en")}</b> of {count.toLocaleString("en")} stars updated
