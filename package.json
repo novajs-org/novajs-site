@@ -12,6 +12,7 @@
   "dependencies": {
     "@nova_js/core": "^2.0.7",
     "@nova_js/web": "^2.0.7",
+    "lenis": "^1.3.32",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

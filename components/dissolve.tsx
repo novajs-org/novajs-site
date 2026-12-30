@@ -36,7 +36,7 @@ export function Dissolve() {
         canvas.width = Math.round(width * ratio);
         canvas.height = Math.round(height * ratio);
       }
-      const cell = Math.min(30, Math.max(17, width / 54));
+      const cell = Math.min(22, Math.max(13, width / 72));
       const columns = Math.ceil(width / cell);
       const rows = Math.ceil(height / cell);
       paint.setTransform(ratio, 0, 0, ratio, 0, 0);

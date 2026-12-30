@@ -72,12 +72,21 @@ export function Motion() {
     addEventListener("scroll", ask, { passive: true });
     addEventListener("resize", ask);
 
+    // Wheel scrolling glides instead of stepping, so everything tied to the scroll moves evenly. Touch is left alone.
+    let glide: { destroy(): void } | undefined;
+    let gone = false;
+    import("lenis").then(({ default: Lenis }) => {
+      if (!gone) glide = new Lenis({ autoRaf: true, anchors: true, lerp: 0.12 });
+    });
+
     return () => {
       entering.disconnect();
       crossing.disconnect();
       removeEventListener("scroll", ask);
       removeEventListener("resize", ask);
       cancelAnimationFrame(frame);
+      gone = true;
+      glide?.destroy();
       root.classList.remove("motion");
     };
   }, []);

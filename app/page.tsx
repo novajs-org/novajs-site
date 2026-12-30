@@ -188,8 +188,10 @@ export default function Home() {
         </div>
 
         <div className="daybreak" data-scroll="1.1">
-          <Image src={sunrise} alt="The observatory at sunrise" sizes="100vw" />
           <Dissolve />
+          <div className="daybreak-picture">
+            <Image src={sunrise} alt="The observatory at sunrise" sizes="(min-width: 1400px) 1280px, 100vw" />
+          </div>
         </div>
 
         <div className="day">
