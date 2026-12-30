@@ -1,0 +1,15 @@
+{
+  "measured": "2026-12-30",
+  "nova": {
+    "version": "2.0.7",
+    "minified": 33757,
+    "gzip": 13911,
+    "brotli": 12797
+  },
+  "react": {
+    "version": "19.3.1",
+    "minified": 222820,
+    "gzip": 69103,
+    "brotli": 59359
+  }
+}
