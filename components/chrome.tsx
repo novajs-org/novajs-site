@@ -21,7 +21,7 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot day">
       <p>
         NovaJS is open source under the MIT license. Every live part of this site is a NovaJS component, inside a page
         built with Next.js.

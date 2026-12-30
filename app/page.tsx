@@ -71,45 +71,48 @@ export default function Home() {
       </a>
       <Header />
       <main>
-        <section className="hero" data-hero>
-          <picture className="hero-still">
-            <source media="(max-aspect-ratio: 1/1)" srcSet={openingTall.src} />
-            <img src={openingWide.src} alt="" fetchPriority="high" />
-          </picture>
-          <div className="hero-copy">
-            <h1>
-              <span>Change one thing.</span> <span>Update one thing.</span>
-            </h1>
-            <p>NovaJS is a framework for building web interfaces. When something changes, it updates that part of the page and leaves the rest alone.</p>
-            <div className="hero-actions">
-              <a className="main-button" href={STACKBLITZ}>
-                Open in StackBlitz
-              </a>
-              <InstallCommand />
+        <section className="hero-track">
+          <div className="hero" data-hero>
+            <picture className="hero-still">
+              <source media="(max-aspect-ratio: 1/1)" srcSet={openingTall.src} />
+              <img src={openingWide.src} alt="" fetchPriority="high" />
+            </picture>
+            <div className="hero-copy">
+              <h1>
+                <span>Change one thing.</span> <span>Update one thing.</span>
+              </h1>
+              <p>NovaJS is a framework for building web interfaces. When something changes, it updates that part of the page and leaves the rest alone.</p>
+              <div className="hero-actions">
+                <a className="main-button" href={STACKBLITZ}>
+                  Open in StackBlitz
+                </a>
+                <InstallCommand />
+              </div>
             </div>
+            <Island name="opening" className="opening" />
           </div>
-          <Island name="opening" className="opening" />
         </section>
 
+        <div className="night">
         <section className="section what" id="what">
           <h2>You write components. NovaJS works out what to touch.</h2>
-          <div className="steps">
-            <div>
+          <ol className="steps">
+            <li>
               <h3>Write a function</h3>
               <p>A component is a plain function that returns JSX. It runs once, to build its part of the page.</p>
               <Code lines={write.lines} />
-            </div>
-            <div>
+            </li>
+            <li>
               <h3>It becomes real elements</h3>
               <p>The compiler turns the JSX into elements, and ties each value to the exact spot that shows it.</p>
               <Code lines={compile.lines} />
-            </div>
-            <div>
+            </li>
+            <li>
               <h3>A change goes straight there</h3>
               <p>Set a value from anywhere. Only the spots that read it update, with no re-render and no comparing.</p>
               <Code lines={update.lines} />
-            </div>
-          </div>
+            </li>
+          </ol>
         </section>
 
         <section className="section" id="live-code">
@@ -171,6 +174,8 @@ export default function Home() {
           </div>
           <Island name="telescope" className="telescope-island" />
         </section>
+
+        </div>
 
         <div className="daybreak">
           <Image src={sunrise} alt="The observatory at sunrise" sizes="100vw" />
