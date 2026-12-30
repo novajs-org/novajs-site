@@ -3,8 +3,12 @@ import Link from "next/link";
 import { Compare } from "../components/chart";
 import { Footer, Header } from "../components/chrome";
 import { Code } from "../components/code";
+import { Dissolve } from "../components/dissolve";
 import { InstallCommand } from "../components/install-command";
 import { Island } from "../components/island";
+import { Motion } from "../components/motion";
+import { JOURNAL, SIZE_CHECKS, boards, caps, measured } from "../components/speed";
+import { Words } from "../components/words";
 import { EXAMPLES, GAME, REPO, STACKBLITZ } from "../components/links";
 import sizes from "../components/sizes.json";
 import openingTall from "../scene/stills/opening-tall.webp";
@@ -95,19 +99,19 @@ export default function Home() {
 
         <div className="night">
         <section className="section what" id="what">
-          <h2>You write components. NovaJS works out what to touch.</h2>
-          <ol className="steps">
-            <li>
+          <h2 data-enter><Words>You write components. NovaJS works out what to touch.</Words></h2>
+          <ol className="steps" data-scroll="0.46">
+            <li style={{ "--i": 0 } as React.CSSProperties}>
               <h3>Write a function</h3>
               <p>A component is a plain function that returns JSX. It runs once, to build its part of the page.</p>
               <Code lines={write.lines} />
             </li>
-            <li>
+            <li style={{ "--i": 1 } as React.CSSProperties}>
               <h3>It becomes real elements</h3>
               <p>The compiler turns the JSX into elements, and ties each value to the exact spot that shows it.</p>
               <Code lines={compile.lines} />
             </li>
-            <li>
+            <li style={{ "--i": 2 } as React.CSSProperties}>
               <h3>A change goes straight there</h3>
               <p>Set a value from anywhere. Only the spots that read it update, with no re-render and no comparing.</p>
               <Code lines={update.lines} />
@@ -117,24 +121,28 @@ export default function Home() {
 
         <section className="section" id="live-code">
           <div className="intro">
-            <h2>Watch the code run.</h2>
+            <h2 data-enter><Words>Watch the code run.</Words></h2>
             <p>
               Three small parts of the observatory&apos;s own app. Press a button: the lines that ran light up, and so does the text
               they changed. The code you see is the code that is running.
             </p>
           </div>
-          <Island name="liveCode" className="live-island" />
+          <div className="shutter" data-enter>
+            <Island name="liveCode" className="live-island" />
+          </div>
         </section>
 
         <section className="section" id="compare">
           <div className="intro">
-            <h2>The same sky, built twice.</h2>
+            <h2 data-enter><Words>The same sky, built twice.</Words></h2>
             <p>
               Both charts have 96 stars, each its own component. One button changes the same star in both. Violet marks every
               star whose code had to run.
             </p>
           </div>
-          <Compare />
+          <div className="meet" data-scroll="0.6">
+            <Compare />
+          </div>
           <p className="fine-print">
             This is real React {sizes.react.version}, written the plain way. React also changes only one star on the page. The
             difference is the work it does to find it. In React you can cut that work with <code>memo</code> or the React
@@ -142,9 +150,9 @@ export default function Home() {
           </p>
         </section>
 
-        <section className="control" id="control">
+        <section className="control" id="control" data-scroll="0.7">
           <div className="control-copy">
-            <h2>Made for screens that never stop moving.</h2>
+            <h2 data-enter><Words>Made for screens that never stop moving.</Words></h2>
             <p>
               The 3D scene draws itself many times a second. The panel is NovaJS, and it does nothing until you touch it. That
               makes it a good fit for games, editors and dashboards.
@@ -166,30 +174,33 @@ export default function Home() {
 
         <section className="section" id="waiting">
           <div className="intro">
-            <h2>Waiting, without the flicker.</h2>
+            <h2 data-enter><Words>Waiting, without the flicker.</Words></h2>
             <p>
               This telescope is on a slow line. Point it somewhere else and the old picture stays until the new one is ready.
               Save it, then cut the line and see what happens.
             </p>
           </div>
-          <Island name="telescope" className="telescope-island" />
+          <div className="focus" data-enter>
+            <Island name="telescope" className="telescope-island" />
+          </div>
         </section>
 
         </div>
 
-        <div className="daybreak">
+        <div className="daybreak" data-scroll="1.1">
           <Image src={sunrise} alt="The observatory at sunrise" sizes="100vw" />
+          <Dissolve />
         </div>
 
         <div className="day">
           <section className="section" id="box">
             <div className="intro">
-              <h2>What comes in the box.</h2>
+              <h2 data-enter><Words>What comes in the box.</Words></h2>
               <p>Take only the parts you need. Everything is written in TypeScript and made to work together.</p>
             </div>
-            <div className="box">
+            <div className="box" data-enter>
               {box.map((item, i) => (
-                <details key={item.name} name="box" open={i === 0}>
+                <details key={item.name} name="box" open={i === 0} style={{ "--i": i } as React.CSSProperties}>
                   <summary>
                     <h3>{item.name}</h3>
                     <code>{item.from}</code>
@@ -206,12 +217,67 @@ export default function Home() {
             </div>
           </section>
 
+          <section className="section" id="speed">
+            <div className="intro">
+              <h2 data-enter><Words>How fast is it?</Words></h2>
+              <p>
+                NovaJS is timed against Octane and Vue Vapor, two frameworks built for speed, on the same set of benchmarks.
+                Each line shows the time taken, so shorter is better.
+              </p>
+            </div>
+            <div className="boards">
+              {boards.map(board => (
+                <div className="board" key={board.against} data-enter>
+                  <h3>
+                    Against {board.against} <span>{board.version}</span>
+                  </h3>
+                  <div className="lanes" style={{ "--to": board.ratio } as React.CSSProperties}>
+                    <p>NovaJS</p>
+                    <div className="lane nova-lane" aria-hidden="true">
+                      <i />
+                    </div>
+                    <p>
+                      <b data-count={board.ratio.toFixed(2)}>
+                        {board.ratio.toFixed(2)}
+                      </b>
+                    </p>
+                    <p>{board.against}</p>
+                    <div className="lane" aria-hidden="true">
+                      <i />
+                    </div>
+                    <p>
+                      <b data-count="1.00">1.00</b>
+                    </p>
+                  </div>
+                  <p className="board-note">
+                    NovaJS took {board.ratio.toFixed(2)} of {board.against}&apos;s time, averaged over {board.suites} benchmarks.
+                  </p>
+                  <h4>Where NovaJS is still slower</h4>
+                  <ul className="slower">
+                    {board.slower.map(([name, ratio], i) => (
+                      <li key={name} style={{ "--i": i, "--over": (ratio - 1) / 0.63 } as React.CSSProperties}>
+                        <code>{name}</code>
+                        <i aria-hidden="true" />
+                        <span>{ratio.toFixed(2)}×</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="fine-print">
+              One run on {measured}, on Octane&apos;s benchmark suite, from the project&apos;s{" "}
+              <a href={JOURNAL}>performance journal</a>. The average is a geometric mean. These are small test apps, and your
+              app will behave differently.
+            </p>
+          </section>
+
           <section className="section" id="size">
             <div className="intro">
-              <h2>A small thing to carry.</h2>
+              <h2 data-enter><Words>A small thing to carry.</Words></h2>
               <p>One counter, built with each framework, bundled and compressed the same way. This is everything the browser downloads to run it.</p>
             </div>
-            <div className="sizes">
+            <div className="sizes" data-enter>
               {[
                 { name: "NovaJS", ...sizes.nova },
                 { name: "React", ...sizes.react }
@@ -222,7 +288,7 @@ export default function Home() {
                   </p>
                   <div className="size-dots" aria-hidden="true">
                     {Array.from({ length: Math.round(item.gzip / 500) }, (_, i) => (
-                      <i key={i} />
+                      <i key={i} style={{ "--i": i } as React.CSSProperties} />
                     ))}
                   </div>
                   <p>
@@ -234,10 +300,27 @@ export default function Home() {
             <p className="fine-print">
               Each dot is half a kilobyte. Measured on {sizes.measured} with esbuild. Real apps add their own code on top, and size alone doesn&apos;t make a site fast.
             </p>
+            <div className="caps" data-enter>
+              <h3>The build fails if these grow</h3>
+              <dl>
+                {caps.map((cap, i) => (
+                  <div key={cap.what} style={{ "--i": i } as React.CSSProperties}>
+                    <dt>
+                      {cap.size} <span>KB</span>
+                    </dt>
+                    <dd>{cap.what}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="fine-print">
+                Compressed with Brotli and checked on every change by the project&apos;s own <a href={SIZE_CHECKS}>size checks</a>.
+                They use a different build from the test above, so the numbers don&apos;t line up exactly.
+              </p>
+            </div>
           </section>
 
           <section className="section fit" id="fit">
-            <h2>Is it right for you?</h2>
+            <h2 data-enter><Words>Is it right for you?</Words></h2>
             <div>
               <h3>A good fit</h3>
               <ul>
@@ -259,7 +342,7 @@ export default function Home() {
 
           <section className="section start" id="start">
             <div>
-              <h2>Start today.</h2>
+              <h2 data-enter><Words>Start today.</Words></h2>
               <p>You need Node.js. The starter comes with signals, a store and async data already wired up.</p>
               <div className="hero-actions">
                 <a className="main-button" href={STACKBLITZ}>
@@ -273,13 +356,14 @@ export default function Home() {
                 Or look through the <a href={EXAMPLES}>example apps</a> and the <a href={REPO}>source</a>.
               </p>
             </div>
-            <div className="start-scene">
+            <div className="start-scene" data-enter>
               <Code lines={install.lines} label="Commands to start a project" />
             </div>
           </section>
         </div>
       </main>
       <Footer />
+      <Motion />
     </>
   );
 }

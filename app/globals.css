@@ -28,6 +28,7 @@
   --soft: #435472;
   --quiet: #5f7090;
   --nova: #5a35e8;
+  --nova-glow: transparent;
   background: var(--void);
   color: var(--ink);
 }
@@ -171,7 +172,7 @@ p code {
 
 .main-button,
 .plain-button,
-.panel button,
+.hud button,
 .telescope button {
   display: inline-flex;
   align-items: center;
@@ -203,16 +204,14 @@ p code {
   background: #5a3be0;
 }
 
-.plain-button:hover,
-.panel button:hover,
-.telescope button:hover:enabled {
+.plain-button:hover {
   border-color: var(--quiet);
   background: color-mix(in srgb, var(--ink) 7%, transparent);
 }
 
 .main-button:active,
 .plain-button:active,
-.panel button:active,
+.hud button:active,
 .telescope button:active:enabled {
   translate: 0 1px;
 }
@@ -222,18 +221,37 @@ button:disabled {
   cursor: default;
 }
 
-.panel button[aria-pressed="true"],
-.telescope button[aria-pressed="true"] {
-  border-color: var(--ink);
+/* No boxes. Controls and readouts sit straight on the picture, as they would in a game. */
+
+.hud {
+  --line: rgb(255 255 255 / 0.34);
+  --soft: #dde6f3;
+  --nova: #cfc4ff;
+  color: #fff;
+  text-shadow: 0 1px 14px rgb(3 8 20 / 0.55);
 }
 
-.panel,
-.telescope-view,
-.telescope-desk {
-  border: 1px solid rgb(255 255 255 / 0.09);
-  border-radius: 24px;
-  background: #060d1d;
-  box-shadow: 0 32px 64px -28px rgb(0 0 0 / 0.75);
+.hud button,
+.telescope-view button {
+  border: 0;
+  background: rgb(255 255 255 / 0.17);
+  backdrop-filter: blur(18px) saturate(1.5);
+  color: #fff;
+  text-shadow: none;
+}
+
+.hud button:hover,
+.telescope-view button:hover:enabled {
+  background: rgb(255 255 255 / 0.28);
+}
+
+.hud button[aria-pressed="true"] {
+  background: #fff;
+  color: #0c1a31;
+}
+
+.telescope-view button:disabled {
+  color: rgb(255 255 255 / 0.62);
 }
 
 .buttons {
@@ -455,32 +473,39 @@ button:disabled {
   z-index: 2;
   bottom: 32px;
   left: var(--gutter);
-  width: 400px;
-  padding: 20px 22px 22px;
+  width: 440px;
+}
+
+.opening-panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: -90px -140px -60px -120px;
+  background: radial-gradient(closest-side, rgb(4 10 24 / 0.62), transparent);
+  content: "";
+  pointer-events: none;
 }
 
 .opening-count {
-  font-size: 22px;
+  font-size: 30px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
 
 .opening-count b {
-  color: var(--nova);
+  color: #c9bcff;
   font-weight: 500;
 }
 
 .opening-note {
-  margin: 4px 0 16px;
-  color: var(--soft);
-  font-size: 16px;
+  margin: 4px 0 18px;
+  color: #dde6f3;
+  font-size: 17px;
   line-height: 1.45;
 }
 
 .opening-panel button {
-  flex: 1 0 auto;
-  padding: 0 14px;
+  padding: 0 18px;
   font-size: 16px;
 }
 
@@ -663,10 +688,8 @@ button:disabled {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
   min-height: 660px;
-  margin-top: 20px;
-  border-radius: 30px;
-  background: var(--raised);
-  overflow: hidden;
+  gap: 0 clamp(28px, 4vw, 72px);
+  margin-top: 28px;
 }
 
 .stage-code {
@@ -678,7 +701,9 @@ button:disabled {
 }
 
 .stage-code .line {
-  padding: 0 40px;
+  margin-right: 12px;
+  padding: 0 14px;
+  border-radius: 6px;
 }
 
 .line.lit {
@@ -695,19 +720,38 @@ button:disabled {
   display: grid;
   align-items: end;
   padding: 28px;
+  border-radius: 30px;
   background: url("../scene/stills/dome.webp") 50% 0 / cover;
+  overflow: hidden;
 }
 
-.stage-result .panel {
-  padding: clamp(22px, 2.4vw, 34px);
+.stage-result::before,
+.telescope::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(4 9 22 / 0) 16%, rgb(4 9 22 / 0.86) 60%);
+  content: "";
+  pointer-events: none;
+}
+
+.telescope::before {
+  background: linear-gradient(rgb(4 9 22 / 0) 30%, rgb(4 9 22 / 0.74) 74%);
+}
+
+.stage-hud {
+  position: relative;
+  z-index: 2;
+  padding: clamp(4px, 1.4vw, 20px);
 }
 
 .stage-report {
+  min-height: 4.4em;
   margin-top: 26px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
   color: var(--soft);
   font-size: 16px;
+  line-height: 1.45;
 }
 
 .stage-report span {
@@ -863,11 +907,27 @@ button:disabled {
   position: absolute;
   z-index: 1;
   bottom: 36px;
+  right: var(--gutter);
+  bottom: 13%;
   left: var(--gutter);
   display: grid;
-  gap: 16px;
-  width: 360px;
-  padding: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, 1.15fr);
+  align-items: center;
+  gap: 16px clamp(24px, 3.4vw, 56px);
+  font-size: 19px;
+}
+
+.control-panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: -110px calc(-1 * var(--gutter)) -40vh;
+  background: linear-gradient(transparent, rgb(4 9 22 / 0.66) 46%);
+  content: "";
+  pointer-events: none;
+}
+
+.control-panel button {
+  min-width: 8.4em;
 }
 
 .control-panel label > span {
@@ -880,8 +940,7 @@ button:disabled {
 }
 
 .control-panel p {
-  min-height: 4.35em;
-  color: var(--soft);
+  color: #dde6f3;
   font-size: 16px;
   line-height: 1.45;
 }
@@ -960,14 +1019,17 @@ input[type="range"]::-moz-range-thumb {
 .telescope-view {
   display: grid;
   align-items: center;
-  margin: 28px 0 28px 28px;
-  padding: 32px;
+  position: relative;
+  z-index: 2;
+  padding: 40px 28px;
+  color: #fff;
 }
 
 .telescope-desk {
+  position: relative;
+  z-index: 2;
   align-self: end;
-  margin: 28px;
-  padding: 28px;
+  padding: 40px clamp(28px, 4vw, 64px) 44px 12px;
 }
 
 .sighting {
@@ -979,18 +1041,30 @@ input[type="range"]::-moz-range-thumb {
   min-height: 3.1em;
   max-width: 26em;
   margin: 6px auto 14px;
-  color: var(--soft);
+  color: #dde6f3;
 }
 
-.sighting-dots {
+/* The picture is what you see through the eyepiece. */
+.sighting-dots,
+.sighting-message::before {
   position: relative;
-  width: min(100%, 440px);
-  margin: -44px auto -48px;
+  display: block;
+  width: min(100%, 380px);
+  margin: 0 auto 26px;
+  border-radius: 50%;
   aspect-ratio: 1;
-  transition: opacity 0.4s;
+  background: radial-gradient(#0c1a36, #040813 72%);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.2),
+    0 0 0 12px #070b14,
+    0 0 0 13px rgb(255 255 255 / 0.14),
+    0 30px 60px -10px rgb(0 0 0 / 0.7),
+    inset 0 0 60px 10px rgb(0 0 0 / 0.75);
+  overflow: hidden;
+  content: "";
 }
 
-.sighting.waiting .sighting-dots {
+.sighting.waiting .sighting-dots i {
   opacity: 0.45;
 }
 
@@ -1002,7 +1076,8 @@ input[type="range"]::-moz-range-thumb {
   background: #fff;
   transition:
     left 0.9s cubic-bezier(0.3, 0, 0.1, 1),
-    top 0.9s cubic-bezier(0.3, 0, 0.1, 1);
+    top 0.9s cubic-bezier(0.3, 0, 0.1, 1),
+    opacity 0.4s;
 }
 
 .sighting-message {
@@ -1037,6 +1112,11 @@ input[type="range"]::-moz-range-thumb {
   transition: color 0.8s;
 }
 
+.telescope-desk li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
 .telescope-desk li.waiting {
   color: var(--nova);
   transition-duration: 0s;
@@ -1065,12 +1145,23 @@ input[type="range"]::-moz-range-thumb {
   background: linear-gradient(#0a1a3a, #3f86cc 24%);
 }
 
-.day .section:first-child {
-  padding-top: clamp(80px, 9vw, 140px);
+/* With the squares drawn, they are the join between night and morning, so the soft fade steps aside. */
+.dissolve {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72%;
+  pointer-events: none;
 }
 
-.box details {
-  border-top: 1px solid var(--line);
+[data-dissolve] img {
+  mask-image: none;
+}
+
+.day .section:first-child {
+  padding-top: clamp(80px, 9vw, 140px);
 }
 
 .box details:last-child {
@@ -1295,6 +1386,366 @@ input[type="range"]::-moz-range-thumb {
   color: var(--soft);
 }
 
+/* Speed */
+
+.boards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px clamp(40px, 7vw, 128px);
+}
+
+.board h3 {
+  font-size: 26px;
+}
+
+.board h3 span {
+  color: var(--quiet);
+  font-weight: 400;
+}
+
+.lanes {
+  display: grid;
+  grid-template-columns: 5.6em minmax(0, 1fr) 3.6em;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 26px;
+  color: var(--soft);
+}
+
+.lanes p:nth-child(3n) {
+  text-align: right;
+}
+
+.lanes b {
+  color: var(--ink);
+  font-size: 34px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.lane {
+  position: relative;
+  height: 14px;
+}
+
+.lane::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--line);
+  content: "";
+}
+
+.lane i {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+.nova-lane i {
+  width: calc(var(--to) * 100%);
+}
+
+.lane i::after {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 4px var(--void);
+  content: "";
+}
+
+.board-note {
+  max-width: 30em;
+  margin-top: 16px;
+  color: var(--soft);
+}
+
+.board h4 {
+  margin: 44px 0 12px;
+  color: var(--quiet);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.slower {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slower li {
+  display: grid;
+  grid-template-columns: 14.5em minmax(0, 1fr) 3.6em;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.slower code {
+  color: var(--soft);
+  font: 400 15px var(--code);
+}
+
+.slower i {
+  width: max(6px, calc(var(--over) * 100%));
+  height: 6px;
+  border-radius: 3px;
+  background: var(--quiet);
+}
+
+.slower span {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.caps {
+  margin-top: clamp(64px, 7vw, 112px);
+}
+
+.caps dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px clamp(24px, 3vw, 48px);
+  margin: 26px 0 0;
+}
+
+.caps dl div {
+  padding-top: 18px;
+  background: linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat;
+}
+
+.caps dt {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.caps dt span {
+  color: var(--quiet);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.caps dd {
+  max-width: 19em;
+  margin: 6px 0 0;
+  color: var(--soft);
+}
+
+/* Motion
+   Every rule here sits under .motion, which components/motion.tsx sets once it is running.
+   --p follows the scroll from 0 to 1. .in is set once, when the element comes on screen.
+   Each part of the night arrives its own way. In daylight, things are drawn in ink. */
+
+.motion {
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Headings: each word rises out of its line. */
+.word {
+  display: inline-block;
+  margin: -0.08em -0.04em -0.16em;
+  padding: 0.08em 0.04em 0.16em;
+  vertical-align: bottom;
+}
+
+.motion .word {
+  overflow: hidden;
+}
+
+.motion .word > span {
+  display: inline-block;
+  translate: 0 118%;
+  transition: translate 0.8s var(--out) calc(var(--i) * 38ms);
+}
+
+.motion .in .word > span {
+  translate: none;
+}
+
+/* The three steps: the line is drawn through them as you scroll, and each lights as it is reached. */
+@media (min-width: 1001px) {
+  .motion .steps li {
+    --q: clamp(0, calc(var(--p, 1) * 3.3 - var(--i) * 0.95), 1);
+    border-top-color: transparent;
+    background: linear-gradient(var(--line), var(--line)) 0 0 / calc(var(--q) * 100%) 1px no-repeat;
+  }
+
+  .motion .steps li::before {
+    scale: clamp(0, calc(var(--q) * 8), 1);
+    background: color-mix(in srgb, var(--ink) calc(var(--q) * 100%), var(--nova));
+    box-shadow:
+      0 0 0 5px #060d1d,
+      0 0 calc((1 - var(--q)) * 22px) 6px color-mix(in srgb, transparent calc(var(--q) * 100%), var(--glow));
+  }
+
+  .motion .steps li > * {
+    opacity: var(--q);
+    translate: 0 calc((1 - var(--q)) * 26px);
+  }
+}
+
+/* Live code opens from the middle, the way the dome's shutter does. */
+.motion .shutter {
+  clip-path: inset(0 50% round 30px);
+  transition: clip-path 1.15s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.motion .shutter.in {
+  clip-path: inset(-80px -80px round 30px);
+}
+
+/* The two charts come in from either side and meet. */
+#compare {
+  overflow-x: clip;
+}
+
+.motion .meet figure {
+  opacity: calc(0.15 + var(--p, 1) * 0.85);
+  translate: calc((1 - var(--p, 1)) * var(--from)) 0;
+}
+
+.motion .meet figure:first-child {
+  --from: -11vw;
+}
+
+.motion .meet figure + figure {
+  --from: 11vw;
+}
+
+/* The control room starts as a window and widens until it fills the screen. */
+.motion .control {
+  clip-path: inset(calc((1 - var(--p, 1)) * 12%) calc((1 - var(--p, 1)) * 9%) round calc((1 - var(--p, 1)) * 48px));
+}
+
+/* The telescope comes into focus. */
+.motion .focus {
+  filter: blur(22px);
+  opacity: 0.4;
+  scale: 1.04;
+  transition:
+    filter 1.1s ease-out,
+    opacity 0.7s ease-out,
+    scale 1.4s var(--out);
+}
+
+.motion .focus.in {
+  filter: none;
+  opacity: 1;
+  scale: 1;
+}
+
+/* Sunrise: the view pulls back as the light comes up. */
+.motion .daybreak img {
+  scale: calc(1.2 - var(--p, 1) * 0.2);
+  transform-origin: 50% 100%;
+}
+
+/* Daylight: rules are drawn left to right, one after another. */
+.box details {
+  background: linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat;
+  border-top: 0;
+}
+
+.motion .box details,
+.motion .caps dl div {
+  background-size: 0 1px;
+  transition: background-size 1s cubic-bezier(0.65, 0, 0.25, 1) calc(var(--i) * 80ms);
+}
+
+.motion .box.in details,
+.motion .caps.in dl div {
+  background-size: 100% 1px;
+}
+
+.motion .box details > *,
+.motion .box details:last-child,
+.motion .caps dl div > *,
+.motion .caps h3,
+.motion .caps .fine-print {
+  opacity: 0;
+  transition: opacity 0.6s ease calc(var(--i, 0) * 80ms + 0.25s);
+}
+
+.motion .box details:last-child {
+  border-bottom-color: transparent;
+  transition:
+    background-size 1s cubic-bezier(0.65, 0, 0.25, 1) calc(var(--i) * 80ms),
+    border-color 0.6s ease 1s;
+  opacity: 1;
+}
+
+.motion .box.in details > *,
+.motion .caps.in dl div > *,
+.motion .caps.in h3,
+.motion .caps.in .fine-print {
+  opacity: 1;
+}
+
+.motion .box.in details:last-child {
+  border-bottom-color: var(--line);
+}
+
+/* Speed: both lines set off together, and NovaJS stops first. */
+.motion .lane i {
+  width: 0;
+  transition: width 1.3s linear;
+}
+
+.motion .nova-lane i {
+  transition-duration: calc(1.3s * var(--to));
+}
+
+.motion .in .lane i {
+  width: 100%;
+}
+
+.motion .in .nova-lane i {
+  width: calc(var(--to) * 100%);
+}
+
+.motion .slower i {
+  width: 6px;
+  transition: width 0.9s var(--out) calc(var(--i) * 60ms + 0.9s);
+}
+
+.motion .in .slower i {
+  width: max(6px, calc(var(--over) * 100%));
+}
+
+/* Size: the dots are counted out one at a time. */
+.motion .size-dots i {
+  scale: 0;
+  transition: scale 0.4s var(--out) calc(var(--i) * 9ms);
+}
+
+.motion .sizes.in .size-dots i {
+  scale: 1;
+}
+
+/* The last picture rises like a blind. */
+.motion .start-scene {
+  clip-path: inset(100% 0 0 round 30px);
+  transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.motion .start-scene.in {
+  clip-path: inset(0 round 30px);
+}
+
 /* Smaller screens */
 
 @media (max-width: 1000px) {
@@ -1342,15 +1793,11 @@ input[type="range"]::-moz-range-thumb {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .stage {
-    border-radius: 24px;
-  }
-
   .stage-result {
     min-height: 520px;
     padding: 12px;
-    background-size: auto 420px;
-    background-color: #1d4a43;
+    border-radius: 24px;
+    background-color: #060d1d;
     background-repeat: no-repeat;
   }
 
@@ -1361,25 +1808,25 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .stage-code .line {
-    padding: 0 20px;
+    margin: 0;
+    padding: 0 10px;
   }
 
   .telescope {
     border-radius: 24px;
   }
 
-  .telescope-view,
-  .telescope-desk {
-    margin: 12px;
-    padding: 22px;
+  .telescope-view {
+    padding: 32px 16px 20px;
   }
 
   .telescope-desk {
-    margin-top: 0;
+    padding: 8px 20px 28px;
   }
 
-  .sighting-dots {
-    max-width: 300px;
+  .sighting-dots,
+  .sighting-message::before {
+    max-width: 280px;
   }
 
   .docs-body {
@@ -1454,13 +1901,13 @@ input[type="range"]::-moz-range-thumb {
   .opening-panel {
     right: 12px;
     bottom: 12px;
-    left: 12px;
+    left: 16px;
+    bottom: 18px;
     width: auto;
-    padding: 16px;
   }
 
   .opening-count {
-    font-size: 20px;
+    font-size: 23px;
   }
 
   .opening-note {
@@ -1468,7 +1915,8 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .opening-panel button {
-    padding: 0 8px;
+    flex: 1 0 auto;
+    padding: 0 10px;
     font-size: 15px;
   }
 
@@ -1506,9 +1954,14 @@ input[type="range"]::-moz-range-thumb {
   .control-panel {
     right: 12px;
     bottom: 12px;
-    left: 12px;
-    width: auto;
-    padding: 18px;
+    right: 18px;
+    bottom: 9%;
+    left: 18px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .control-panel button {
+    justify-self: start;
   }
 
   .box summary {
@@ -1543,6 +1996,46 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
+@media (max-width: 1000px) {
+  .caps dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .boards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .motion .control {
+    clip-path: inset(calc((1 - var(--p, 1)) * 7%) calc((1 - var(--p, 1)) * 5%) round calc((1 - var(--p, 1)) * 28px));
+  }
+}
+
+@media (max-width: 600px) {
+  .slower li {
+    grid-template-columns: 14.5em minmax(0, 1fr) 3.4em;
+    gap: 12px;
+  }
+
+  .slower code {
+    font-size: 13px;
+  }
+
+  .lanes b,
+  .caps dt {
+    font-size: 28px;
+  }
+
+  .motion .meet figure:first-child {
+    --from: -14vw;
+  }
+
+  .motion .meet figure + figure {
+    --from: 14vw;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1553,6 +2046,17 @@ input[type="range"]::-moz-range-thumb {
   *::after {
     transition-duration: 0s !important;
     transition-delay: 0s !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .slower li {
+    grid-template-columns: minmax(0, 1fr) 40px 3.2em;
+  }
+
+  .slower code {
+    font-size: 12px;
+    overflow-wrap: anywhere;
   }
 }
 
