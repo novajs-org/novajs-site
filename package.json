@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev --port 3100",
     "build": "next build",
-    "preview": "npx --yes serve@14 out --listen 3100",
+    "preview": "node scripts/preview.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
