@@ -13,6 +13,9 @@
   --button: #6b4cf5;
   --gutter: clamp(20px, 4.4vw, 76px);
   --gap: clamp(104px, 13vw, 200px);
+  --hero: max(100svh, 720px);
+  --dust: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22900%22 fill=%22%23fff%22%3E%3Ccircle cx=%22331%22 cy=%22154%22 r=%220.9%22 opacity=%220.12%22/%3E%3Ccircle cx=%2274%22 cy=%22840%22 r=%221.1%22 opacity=%220.12%22/%3E%3Ccircle cx=%22374%22 cy=%22596%22 r=%220.5%22 opacity=%220.55%22/%3E%3Ccircle cx=%22219%22 cy=%2238%22 r=%220.5%22 opacity=%220.4%22/%3E%3Ccircle cx=%22428%22 cy=%2271%22 r=%220.6%22 opacity=%220.12%22/%3E%3Ccircle cx=%22564%22 cy=%22434%22 r=%220.5%22 opacity=%220.55%22/%3E%3Ccircle cx=%22126%22 cy=%22228%22 r=%221.1%22 opacity=%220.12%22/%3E%3Ccircle cx=%22590%22 cy=%22599%22 r=%220.9%22 opacity=%220.12%22/%3E%3Ccircle cx=%22226%22 cy=%2247%22 r=%221.1%22 opacity=%220.2%22/%3E%3Ccircle cx=%22296%22 cy=%22429%22 r=%220.6%22 opacity=%220.55%22/%3E%3Ccircle cx=%22120%22 cy=%22584%22 r=%220.7%22 opacity=%220.55%22/%3E%3Ccircle cx=%22835%22 cy=%22698%22 r=%220.6%22 opacity=%220.12%22/%3E%3Ccircle cx=%22595%22 cy=%22584%22 r=%220.6%22 opacity=%220.28%22/%3E%3Ccircle cx=%2299%22 cy=%22560%22 r=%220.5%22 opacity=%220.55%22/%3E%3Ccircle cx=%2261%22 cy=%22633%22 r=%220.6%22 opacity=%220.4%22/%3E%3Ccircle cx=%22696%22 cy=%22544%22 r=%220.9%22 opacity=%220.28%22/%3E%3Ccircle cx=%22476%22 cy=%22599%22 r=%220.9%22 opacity=%220.28%22/%3E%3Ccircle cx=%22306%22 cy=%22254%22 r=%220.6%22 opacity=%220.2%22/%3E%3Ccircle cx=%2283%22 cy=%22588%22 r=%220.7%22 opacity=%220.55%22/%3E%3Ccircle cx=%22506%22 cy=%22896%22 r=%220.7%22 opacity=%220.4%22/%3E%3Ccircle cx=%22294%22 cy=%22623%22 r=%220.5%22 opacity=%220.12%22/%3E%3Ccircle cx=%22524%22 cy=%22428%22 r=%220.6%22 opacity=%220.28%22/%3E%3Ccircle cx=%22155%22 cy=%22500%22 r=%220.9%22 opacity=%220.12%22/%3E%3Ccircle cx=%22684%22 cy=%2279%22 r=%221.1%22 opacity=%220.55%22/%3E%3Ccircle cx=%22808%22 cy=%22896%22 r=%220.7%22 opacity=%220.28%22/%3E%3Ccircle cx=%22711%22 cy=%22358%22 r=%221.1%22 opacity=%220.4%22/%3E%3Ccircle cx=%22593%22 cy=%22816%22 r=%220.9%22 opacity=%220.12%22/%3E%3Ccircle cx=%22860%22 cy=%2295%22 r=%220.7%22 opacity=%220.4%22/%3E%3Ccircle cx=%22713%22 cy=%22680%22 r=%220.5%22 opacity=%220.12%22/%3E%3Ccircle cx=%22748%22 cy=%22718%22 r=%220.7%22 opacity=%220.55%22/%3E%3Ccircle cx=%22697%22 cy=%22841%22 r=%220.9%22 opacity=%220.28%22/%3E%3Ccircle cx=%22733%22 cy=%22395%22 r=%220.7%22 opacity=%220.12%22/%3E%3Ccircle cx=%22472%22 cy=%22363%22 r=%220.6%22 opacity=%220.55%22/%3E%3Ccircle cx=%22119%22 cy=%22505%22 r=%220.5%22 opacity=%220.2%22/%3E%3Ccircle cx=%22786%22 cy=%22294%22 r=%220.6%22 opacity=%220.2%22/%3E%3Ccircle cx=%22407%22 cy=%22400%22 r=%220.9%22 opacity=%220.12%22/%3E%3Ccircle cx=%22170%22 cy=%22459%22 r=%220.9%22 opacity=%220.55%22/%3E%3Ccircle cx=%22284%22 cy=%22140%22 r=%220.9%22 opacity=%220.55%22/%3E%3Ccircle cx=%22285%22 cy=%22723%22 r=%220.9%22 opacity=%220.28%22/%3E%3Ccircle cx=%22699%22 cy=%22389%22 r=%220.6%22 opacity=%220.2%22/%3E%3Ccircle cx=%2284%22 cy=%22180%22 r=%220.6%22 opacity=%220.2%22/%3E%3Ccircle cx=%22674%22 cy=%22238%22 r=%220.5%22 opacity=%220.4%22/%3E%3Ccircle cx=%22851%22 cy=%22603%22 r=%220.6%22 opacity=%220.28%22/%3E%3Ccircle cx=%22288%22 cy=%224%22 r=%220.6%22 opacity=%220.4%22/%3E%3Ccircle cx=%22547%22 cy=%22378%22 r=%221.1%22 opacity=%220.55%22/%3E%3Ccircle cx=%22326%22 cy=%22128%22 r=%221.1%22 opacity=%220.55%22/%3E%3Ccircle cx=%22670%22 cy=%22692%22 r=%220.5%22 opacity=%220.4%22/%3E%3Ccircle cx=%22891%22 cy=%22798%22 r=%221.1%22 opacity=%220.4%22/%3E%3Ccircle cx=%22407%22 cy=%22408%22 r=%220.9%22 opacity=%220.12%22/%3E%3Ccircle cx=%22493%22 cy=%22649%22 r=%220.9%22 opacity=%220.12%22/%3E%3Ccircle cx=%22195%22 cy=%2268%22 r=%220.6%22 opacity=%220.4%22/%3E%3Ccircle cx=%22166%22 cy=%22112%22 r=%220.7%22 opacity=%220.55%22/%3E%3Ccircle cx=%2253%22 cy=%22104%22 r=%220.5%22 opacity=%220.55%22/%3E%3Ccircle cx=%22154%22 cy=%22549%22 r=%220.5%22 opacity=%220.28%22/%3E%3Ccircle cx=%22628%22 cy=%2226%22 r=%220.5%22 opacity=%220.2%22/%3E%3Ccircle cx=%22628%22 cy=%22385%22 r=%220.6%22 opacity=%220.28%22/%3E%3Ccircle cx=%22355%22 cy=%22616%22 r=%220.7%22 opacity=%220.4%22/%3E%3Ccircle cx=%22125%22 cy=%22118%22 r=%220.9%22 opacity=%220.4%22/%3E%3Ccircle cx=%22491%22 cy=%22495%22 r=%220.7%22 opacity=%220.12%22/%3E%3Ccircle cx=%22147%22 cy=%22104%22 r=%220.7%22 opacity=%220.28%22/%3E%3Ccircle cx=%22490%22 cy=%22848%22 r=%220.6%22 opacity=%220.55%22/%3E%3Ccircle cx=%2223%22 cy=%22210%22 r=%221.1%22 opacity=%220.28%22/%3E%3Ccircle cx=%22150%22 cy=%22706%22 r=%221.1%22 opacity=%220.12%22/%3E%3Ccircle cx=%22776%22 cy=%22540%22 r=%220.7%22 opacity=%220.12%22/%3E%3Ccircle cx=%22712%22 cy=%22865%22 r=%220.7%22 opacity=%220.55%22/%3E%3Ccircle cx=%22375%22 cy=%22171%22 r=%220.7%22 opacity=%220.2%22/%3E%3Ccircle cx=%22545%22 cy=%22554%22 r=%221.1%22 opacity=%220.28%22/%3E%3Ccircle cx=%22651%22 cy=%22228%22 r=%221.1%22 opacity=%220.2%22/%3E%3Ccircle cx=%22825%22 cy=%22245%22 r=%220.9%22 opacity=%220.2%22/%3E%3Ccircle cx=%22204%22 cy=%22530%22 r=%220.9%22 opacity=%220.28%22/%3E%3Ccircle cx=%22748%22 cy=%2229%22 r=%220.5%22 opacity=%220.28%22/%3E%3Ccircle cx=%22483%22 cy=%22265%22 r=%220.6%22 opacity=%220.55%22/%3E%3Ccircle cx=%22352%22 cy=%22457%22 r=%220.7%22 opacity=%220.28%22/%3E%3Ccircle cx=%2282%22 cy=%22225%22 r=%220.5%22 opacity=%220.2%22/%3E%3Ccircle cx=%22481%22 cy=%22201%22 r=%220.7%22 opacity=%220.2%22/%3E%3Ccircle cx=%22494%22 cy=%22639%22 r=%221.1%22 opacity=%220.12%22/%3E%3Ccircle cx=%22490%22 cy=%22668%22 r=%220.7%22 opacity=%220.12%22/%3E%3Ccircle cx=%22854%22 cy=%22676%22 r=%220.5%22 opacity=%220.4%22/%3E%3Ccircle cx=%22801%22 cy=%22728%22 r=%220.6%22 opacity=%220.4%22/%3E%3Ccircle cx=%22182%22 cy=%22444%22 r=%220.7%22 opacity=%220.12%22/%3E%3Ccircle cx=%22820%22 cy=%22739%22 r=%220.9%22 opacity=%220.4%22/%3E%3Ccircle cx=%22411%22 cy=%22761%22 r=%220.5%22 opacity=%220.2%22/%3E%3Ccircle cx=%22174%22 cy=%22130%22 r=%220.5%22 opacity=%220.2%22/%3E%3Ccircle cx=%22604%22 cy=%22476%22 r=%220.6%22 opacity=%220.55%22/%3E%3Ccircle cx=%22846%22 cy=%22610%22 r=%220.9%22 opacity=%220.28%22/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.9%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0%22/%3E%3C/filter%3E%3Crect width=%22220%22 height=%22220%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E");
   --sans: var(--font-sans), ui-rounded, system-ui, sans-serif;
   --code: var(--font-code), ui-monospace, Menlo, monospace;
 }
@@ -204,6 +207,14 @@ p code {
 .panel button:hover,
 .telescope button:hover:enabled {
   border-color: var(--quiet);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.main-button:active,
+.plain-button:active,
+.panel button:active,
+.telescope button:active:enabled {
+  translate: 0 1px;
 }
 
 button:disabled {
@@ -216,9 +227,13 @@ button:disabled {
   border-color: var(--ink);
 }
 
-.panel {
+.panel,
+.telescope-view,
+.telescope-desk {
+  border: 1px solid rgb(255 255 255 / 0.09);
   border-radius: 24px;
-  background: var(--void);
+  background: #060d1d;
+  box-shadow: 0 32px 64px -28px rgb(0 0 0 / 0.75);
 }
 
 .buttons {
@@ -232,8 +247,9 @@ button:disabled {
   align-items: center;
   min-height: 54px;
   padding: 0 7px 0 20px;
+  border: 1px solid rgb(255 255 255 / 0.09);
   border-radius: 16px;
-  background: var(--void);
+  background: #060d1d;
 }
 
 .install code {
@@ -262,23 +278,79 @@ button:disabled {
 
 /* Opening screen */
 
+.hero-track {
+  height: calc(var(--hero) + 70vh);
+}
+
 .hero {
-  position: relative;
-  min-height: max(100svh, 720px);
-  padding: clamp(112px, 17svh, 190px) var(--gutter) 0;
+  position: sticky;
+  top: calc(100svh - var(--hero));
+  height: var(--hero);
+  padding: clamp(104px, 15svh, 170px) var(--gutter) 0;
   overflow: hidden;
-  background: linear-gradient(#071226, #16365f 40%, #5d8a9f 58%, #f2b277 72%, #5d8a9f 90%);
+  background: linear-gradient(#0a1430, #1f3d70 30%, #7c93b4 47%, #ffbd8e 58%, #7c93b4 80%);
   touch-action: pan-y;
+}
+
+/* Night falls as the opening screen scrolls away. The 3D scene follows the same number. */
+.night-sky,
+.night-fade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.night-sky {
+  background: linear-gradient(#030814, #081731 30%, #12305a 47%, #2f5d8c 58%, #12305a 80%);
+}
+
+.night-fade {
+  z-index: 1;
+  top: 62%;
+  background: linear-gradient(transparent, #060d1d);
+}
+
+.opening::after,
+.control::after,
+.stage-result::after,
+.telescope::after,
+.start-scene::after,
+.daybreak::after,
+.docs-banner::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--grain);
+  content: "";
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.stage-result,
+.telescope,
+.start-scene,
+.daybreak,
+.docs-banner {
+  position: relative;
+}
+
+.stage-result > *,
+.telescope > *,
+.start-scene > * {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-copy {
   position: relative;
   z-index: 2;
-  max-width: 800px;
+  max-width: 900px;
 }
 
 .hero h1 {
-  font-size: clamp(44px, 6.1vw, 96px);
+  font-size: clamp(46px, 6.6vw, 108px);
 }
 
 .hero h1 span {
@@ -332,6 +404,7 @@ button:disabled {
 /* Each <i> is one of the 2,000 elements NovaJS updates */
 
 .stars {
+  opacity: 0.62;
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -355,7 +428,7 @@ button:disabled {
   height: var(--s);
   margin: calc(var(--s) / -2);
   border-radius: 50%;
-  background: rgb(255 255 255 / calc(var(--o) * var(--dim, 1)));
+  background: rgb(255 255 255 / var(--o));
   box-shadow: 0 0 0 0 transparent;
   transition:
     background-color 1.4s ease-out,
@@ -409,6 +482,15 @@ button:disabled {
   flex: 1 0 auto;
   padding: 0 14px;
   font-size: 16px;
+}
+
+/* The night: everything between the opening screen and sunrise */
+
+.night {
+  padding-bottom: var(--gap);
+  background:
+    var(--dust),
+    linear-gradient(#060d1d, #040a17 40%, #06112a 82%, #0a1a3a);
 }
 
 /* Sections */
@@ -490,30 +572,54 @@ button:disabled {
 
 .steps {
   display: grid;
-  grid-template-columns: 1.18fr 1fr 1.02fr;
-  gap: 48px clamp(28px, 3.4vw, 56px);
-  margin-top: clamp(40px, 5vw, 76px);
+  grid-template-columns: 1.2fr 1fr 1fr;
+  margin: clamp(48px, 6vw, 88px) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
 }
 
-.steps > div {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 3;
-  gap: 0;
+/* One line joins the three steps, like stars in a constellation. */
+.steps li {
+  position: relative;
+  padding: 34px clamp(24px, 3vw, 56px) 0 0;
+  border-top: 1px solid var(--line);
+  counter-increment: step;
+}
+
+.steps li::before {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 5px #060d1d;
+  content: "";
+}
+
+.steps h3::before {
+  margin-right: 0.6em;
+  color: var(--quiet);
+  content: counter(step);
 }
 
 .steps p {
   max-width: 24em;
-  margin: 8px 0 24px;
+  margin: 8px 0 22px;
   color: var(--soft);
 }
 
 .steps .code {
-  font-size: 14px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 14.5px;
 }
 
 .steps .line {
-  padding: 0 20px;
+  padding: 0;
 }
 
 /* Live code */
@@ -705,6 +811,7 @@ button:disabled {
   padding: clamp(64px, 10svh, 120px) var(--gutter) 0;
   overflow: hidden;
   background: url("../scene/stills/wide.webp") 50% 50% / cover;
+  mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
 }
 
 .control-copy {
@@ -732,6 +839,11 @@ button:disabled {
 [data-daylight] .control-copy h2,
 [data-daylight] .control-copy p {
   color: #0c1a31;
+}
+
+.control-island {
+  position: absolute;
+  inset: 0;
 }
 
 .control-scene {
@@ -850,16 +962,12 @@ input[type="range"]::-moz-range-thumb {
   align-items: center;
   margin: 28px 0 28px 28px;
   padding: 32px;
-  border-radius: 24px;
-  background: var(--void);
 }
 
 .telescope-desk {
   align-self: end;
   margin: 28px;
   padding: 28px;
-  border-radius: 24px;
-  background: var(--void);
 }
 
 .sighting {
@@ -942,9 +1050,7 @@ input[type="range"]::-moz-range-thumb {
 /* Sunrise */
 
 .daybreak {
-  margin-top: var(--gap);
   overflow: hidden;
-  background: #86bce4;
 }
 
 .daybreak img {
@@ -952,11 +1058,11 @@ input[type="range"]::-moz-range-thumb {
   width: 100%;
   height: clamp(320px, 47vw, 860px);
   object-fit: cover;
-  mask-image: linear-gradient(transparent, #000 22%);
+  mask-image: linear-gradient(transparent, #000 24%);
 }
 
 .daybreak {
-  background: linear-gradient(var(--void), #3f86cc 22%);
+  background: linear-gradient(#0a1a3a, #3f86cc 24%);
 }
 
 .day .section:first-child {
@@ -1098,6 +1204,7 @@ input[type="range"]::-moz-range-thumb {
 /* Footer */
 
 .foot {
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   align-items: end;
@@ -1193,10 +1300,22 @@ input[type="range"]::-moz-range-thumb {
 @media (max-width: 1000px) {
   .steps {
     grid-template-columns: minmax(0, 1fr);
+    margin-left: 4px;
+    border-left: 1px solid var(--line);
   }
 
-  .steps > div {
-    display: block;
+  .steps li {
+    padding: 0 0 44px 28px;
+    border-top: 0;
+  }
+
+  .steps li:last-child {
+    padding-bottom: 0;
+  }
+
+  .steps li::before {
+    top: 9px;
+    left: -5px;
   }
 
   .steps p {
@@ -1274,10 +1393,12 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @media (max-width: 600px) {
+  :root {
+    --hero: max(100svh, 860px);
+  }
+
   .hero {
-    min-height: max(100svh, 860px);
     padding-top: 92px;
-    background: linear-gradient(#071226, #16365f 32%, #5d8a9f 50%, #f2b277 62%, #5d8a9f 90%);
   }
 
   .hero h1 {
@@ -1311,7 +1432,7 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .stars {
-    --dim: 0.5;
+    opacity: 0.5;
   }
 
   .hero-copy h1,
@@ -1322,10 +1443,6 @@ input[type="range"]::-moz-range-thumb {
   [data-gathered] .hero-copy h1,
   [data-gathered] .hero-copy > p {
     opacity: 0;
-  }
-
-  [data-gathered] .stars {
-    --dim: 1;
   }
 
   .stars-box {
