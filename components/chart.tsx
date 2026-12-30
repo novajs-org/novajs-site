@@ -13,11 +13,26 @@ export type Report = {
 
 type Result = Report & { changed: number };
 
+/** Where star `index` sits in the round chart, and how big it is. Both charts use it, so the two skies match. */
+export function spot(index: number) {
+  const chance = (seed: number) => {
+    const n = Math.sin(index * 127.1 + seed * 311.7) * 43758.5453;
+    return n - Math.floor(n);
+  };
+  const angle = index * 2.39996 + (chance(1) - 0.5) * 0.9;
+  const reach = Math.sqrt((index + 0.6) / STARS) * 41 + (chance(2) - 0.5) * 5;
+  return {
+    left: `${(50 + Math.cos(angle) * reach).toFixed(2)}%`,
+    top: `${(50 + Math.sin(angle) * reach).toFixed(2)}%`,
+    "--s": (0.55 + chance(3) * 0.75).toFixed(2)
+  };
+}
+
 let ran: number[] = [];
 
 function Star({ index, bright }: { index: number; bright: boolean }) {
   ran.push(index);
-  return <i data-bright={bright ? "" : undefined} />;
+  return <i data-bright={bright ? "" : undefined} style={spot(index) as React.CSSProperties} />;
 }
 
 // memo here keeps the readout below from re-rendering the chart, so only the chart's own work is counted.
@@ -28,12 +43,21 @@ const ReactChart = memo(function ReactChart({ connect }: { connect: (change: (in
   return bright.map((on, i) => <Star key={i} index={i} bright={on} />);
 });
 
+// Violet reaches each star in the order its code ran, so React's work is seen crossing the whole sky.
 function flash(chart: HTMLElement, indexes: number[]) {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  for (const index of indexes)
-    chart.children[index]?.animate(
-      [{ backgroundColor: "var(--nova)", offset: 0 }, { backgroundColor: "var(--nova)", offset: still ? 0.99 : 0.3 }, {}],
-      { duration: 1300, easing: "ease-out" }
+  const lit = { backgroundColor: "var(--nova)", boxShadow: "0 0 14px 3px var(--glow)" };
+  indexes
+    .filter(index => index >= 0)
+    .forEach((index, order) =>
+      chart.children[index]?.animate(
+        [
+          { ...lit, scale: still ? 1 : 1.7, offset: 0 },
+          { ...lit, scale: 1, offset: still ? 0.99 : 0.35 },
+          {}
+        ],
+        { duration: 1500, delay: still ? 0 : order * 7, easing: "ease-out", fill: "backwards" }
+      )
     );
 }
 
@@ -55,17 +79,26 @@ function watch(chart: HTMLElement) {
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-function Outcome({ result }: { result?: Result }) {
+type Total = { components: number; changed: number };
+
+function Outcome({ name, total }: { name: string; total: Total }) {
+  const number = useRef<HTMLElement>(null);
+  const before = useRef(0);
+  useEffect(() => {
+    if (total.components > before.current)
+      number.current?.animate([{ color: "var(--nova)" }, { color: "var(--nova)", offset: 0.4 }, {}], { duration: 1400 });
+    before.current = total.components;
+  }, [total.components]);
   return (
-    <p className="chart-outcome">
-      {result ? (
-        <>
-          <b>{plural(result.components, "component", "components")}</b> ran to change {plural(result.changed, "star", "stars")}.
-        </>
-      ) : (
-        "Waiting for a change."
-      )}
-    </p>
+    <figcaption>
+      <span>{name}</span>
+      <b ref={number}>{total.components.toLocaleString("en")}</b>
+      <p aria-live="polite">
+        {total.changed
+          ? `${plural(total.components, "component", "components")} ran to change ${plural(total.changed, "star", "stars")}.`
+          : "No changes yet."}
+      </p>
+    </figcaption>
   );
 }
 
@@ -75,7 +108,10 @@ export function Compare() {
   const changeReact = useRef<(index: number) => void>(undefined);
   const changeNova = useRef<(index: number) => Report>(undefined);
   const watchers = useRef<ReturnType<typeof watch>[]>([]);
-  const [results, setResults] = useState<{ react: Result; nova: Result }>();
+  const [totals, setTotals] = useState<{ react: Total; nova: Total }>({
+    react: { components: 0, changed: 0 },
+    nova: { components: 0, changed: 0 }
+  });
   const [connect] = useState(() => (change: (index: number) => void) => {
     changeReact.current = change;
   });
@@ -106,7 +142,11 @@ export function Compare() {
     flushSync(() => changeReact.current!(index));
     const react = { components: ran.length, ran, changed: reactWatch.count() };
     const nova = { ...changeNova.current(index), changed: novaWatch.count() };
-    setResults({ react, nova });
+    const add = (total: Total, result: Result) => ({
+      components: total.components + result.components,
+      changed: total.changed + result.changed
+    });
+    setTotals(totals => ({ react: add(totals.react, react), nova: add(totals.nova, nova) }));
     flash(reactRef.current!, react.ran);
     flash(novaRef.current!, nova.ran);
   };
@@ -114,16 +154,14 @@ export function Compare() {
   return (
     <div className="compare">
       <figure>
-        <figcaption>React</figcaption>
         <div className="chart" ref={reactRef} aria-hidden="true">
           <ReactChart connect={connect} />
         </div>
-        <Outcome result={results?.react} />
+        <Outcome name="React" total={totals.react} />
       </figure>
       <figure>
-        <figcaption>NovaJS</figcaption>
         <div className="chart" ref={novaRef} aria-hidden="true" />
-        <Outcome result={results?.nova} />
+        <Outcome name="NovaJS" total={totals.nova} />
       </figure>
       <button type="button" className="main-button" onClick={change}>
         Change one star in both

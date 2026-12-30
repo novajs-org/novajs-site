@@ -1,7 +1,7 @@
 /** @jsxImportSource @nova_js/web */
 import { createSignal, flush, Repeat } from "@nova_js/core";
 import { render } from "@nova_js/web";
-import { STARS, type Report } from "../components/chart";
+import { STARS, spot, type Report } from "../components/chart";
 
 /** The NovaJS half of the comparison. It counts component functions and bindings as they run. */
 export function mount(el: HTMLElement) {
@@ -15,7 +15,8 @@ export function mount(el: HTMLElement) {
       bindings.push(props.index);
       return signals[props.index][0]();
     };
-    return <i data-bright={bright() ? "" : undefined} />;
+    const at = spot(props.index);
+    return <i data-bright={bright() ? "" : undefined} style={`left:${at.left};top:${at.top};--s:${at["--s"]}`} />;
   }
 
   function Chart() {
