@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 const NIGHT = "#0a1a3a";
 
-/** The night breaks into squares over the sunrise, and more of them fall away as the page scrolls. */
+/** The night breaks into squares over the morning sky, and they fade away as the page scrolls. */
 export function Dissolve() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -44,11 +44,12 @@ export function Dissolve() {
       paint.fillStyle = NIGHT;
       for (let row = 0; row < rows; row++) {
         const down = row / rows;
-        const cut = Math.min(down * 1.25 - 0.2 + (p - 0.3) * 0.75, (down - 0.05) * 9);
+        const cut = Math.min(down * 1.5 - 0.3 + (p - 0.3) * 0.55, (down - 0.06) * 9);
         for (let column = 0; column < columns; column++) {
-          const left = chance(column, row) - cut;
+          const left = Math.min(1, (chance(column, row) - cut) / 0.3);
           if (left <= 0) continue;
-          paint.globalAlpha = left > 0.14 ? 1 : 0.5;
+          // A square fades out over a stretch of scrolling. It does not switch off.
+          paint.globalAlpha = left * left * (3 - 2 * left);
           paint.fillRect(column * cell, row * cell, cell + 0.5, cell + 0.5);
         }
       }
