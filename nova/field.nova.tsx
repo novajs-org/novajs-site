@@ -3,7 +3,6 @@ import { createSignal, flush, For, onSettled, type Accessor } from "@nova_js/cor
 import { render } from "@nova_js/web";
 
 const COUNT = 2000;
-const REACH = 38;
 const TILT = (-20 * Math.PI) / 180;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
@@ -94,10 +93,11 @@ function Field(props: { hero: HTMLElement; tally: { components: number } }) {
       const under = new Set<Point>();
       if (pointer) {
         const box = disc.getBoundingClientRect();
+        const reach = Math.min(40, box.width * 0.032);
         for (const point of points) {
           const dx = box.left + point.x * box.width - pointer.x;
           const dy = box.top + point.y * box.height - pointer.y;
-          if (dx * dx + dy * dy < REACH * REACH) under.add(point);
+          if (dx * dx + dy * dy < reach * reach) under.add(point);
         }
       }
       show(under);
