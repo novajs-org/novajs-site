@@ -7,7 +7,7 @@ export function openingView(aspect: number): View {
   const wide = Math.min(1, Math.max(0, (aspect - 0.5) / 1.1));
   return {
     position: [mix(4.6, 0.2, wide), mix(5, 4.6, wide), mix(33, 29, wide)],
-    target: [mix(6.2, 1.1, wide), mix(9.6, 8.5, wide), 0],
+    target: [mix(6.2, 1.1, wide), mix(10.2, 10.4, wide), 0],
     fov: mix(52, 42, wide)
   };
 }
@@ -19,8 +19,8 @@ export const views = {
   lake: (): View => ({ position: [-15, 2.4, 19], target: [-1, 4.4, -6], fov: 42 }),
   wide: (): View => ({ position: [-3, 5.5, 32], target: [2, 6.4, 0], fov: 34 }),
   control: (aspect: number): View => ({
-    position: [mix(8, 0, Math.min(1, aspect / 1.6)), 6.2, aspect < 1 ? 27 : 23],
-    target: [aspect < 1 ? 7.6 : 3, aspect < 1 ? 5.4 : 5.6, -2],
-    fov: 40
+    position: [aspect < 1 ? 5 : 0, 6.2, aspect < 1 ? 34 : 23],
+    target: aspect < 1 ? [7.8, 5.2, -2] : [3, 6.4, -2],
+    fov: aspect < 1 ? 46 : 40
   })
 };
