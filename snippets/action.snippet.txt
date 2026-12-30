@@ -1,0 +1,11 @@
+const [stars, setStars] = createOptimisticStore(() => api.list(), []);
+
+const addStar = action(function* (star) {
+  setStars(list => {
+    list.push(star);       // shows straight away
+  });
+  yield api.add(star);     // the real work
+  refresh(stars);          // read the saved list again
+});
+
+<button onClick={() => addStar({ name: "Vega" })}>Save</button>

@@ -1,0 +1,9 @@
+<li class={["star", { bright: props.star.bright, saved: saved() }]} />;
+
+const [draft, setDraft] = createSignal(props.name);
+
+<input
+  value={draft()}
+  onInput={e => setDraft(e.currentTarget.value)}
+  onChange={() => props.onRename(draft())}
+/>

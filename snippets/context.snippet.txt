@@ -1,0 +1,14 @@
+const NightContext = createContext<Night>();
+
+function App() {
+  return (
+    <NightContext value={createNight()}>
+      <Sky />
+    </NightContext>
+  );
+}
+
+function Sky() {
+  const night = useContext(NightContext);
+  return <p>{night.stars()} stars tonight</p>;
+}
