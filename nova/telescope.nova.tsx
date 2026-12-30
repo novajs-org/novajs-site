@@ -4,7 +4,7 @@ import { render } from "@nova_js/web";
 
 const DOTS = 320;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
-const SLOW = 1600;
+const SLOW = 700;
 
 type Dot = [x: number, y: number, size: number];
 type Target = { name: string; fact: string; dot: (i: number) => Dot };
@@ -139,7 +139,7 @@ function Telescope() {
           </Loading>
         </Errored>
       </div>
-      <div class="telescope-desk">
+      <div class="hud telescope-desk">
         <h3>Point it at</h3>
         <div class="buttons" role="group" aria-label="Point the telescope at">
           <For each={Object.keys(TARGETS)}>

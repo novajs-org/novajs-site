@@ -241,7 +241,7 @@ function Opening(props: { hero: HTMLElement; tally: { components: number } }) {
       light(under);
     };
     const move = (event: PointerEvent) => {
-      if ((event.target as Element).closest(".panel")) {
+      if ((event.target as Element).closest(".hud")) {
         if (pointer) leave();
         return;
       }
@@ -306,7 +306,7 @@ function Opening(props: { hero: HTMLElement; tally: { components: number } }) {
       </div>
       <canvas class="land" ref={canvas} aria-hidden="true" />
       <div class="night-fade" ref={nightFade} />
-      <div class="panel opening-panel">
+      <div class="hud opening-panel">
         <p class="opening-count">
           <b>{readout().updated.toLocaleString("en")}</b> of {count.toLocaleString("en")} stars updated
         </p>

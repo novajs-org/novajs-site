@@ -87,7 +87,7 @@ function Stage(props: { demo: Demo }) {
   return (
     <div class="stage" id="live-panel" role="tabpanel" aria-label={file}>
       <div class="stage-result">
-       <div class="panel">
+       <div class="hud stage-hud">
         <div class="stage-demo" ref={result}>
           <View />
         </div>

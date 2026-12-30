@@ -64,7 +64,7 @@ function ControlRoom() {
         onPointerUp={release}
         onPointerCancel={release}
       />
-      <div class="panel control-panel">
+      <div class="hud control-panel">
         <label>
           <span>
             Time <output>{clock(time())}</output>
