@@ -6,8 +6,8 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 export function openingView(aspect: number): View {
   const wide = Math.min(1, Math.max(0, (aspect - 0.5) / 1.1));
   return {
-    position: [mix(4.6, 0.2, wide), mix(5, 4.6, wide), mix(33, 29, wide)],
-    target: [mix(6.2, 1.1, wide), mix(10.2, 10.4, wide), 0],
+    position: [mix(3.6, -2.6, wide), mix(3.6, 2.7, wide), mix(34, 26, wide)],
+    target: [mix(6.4, 2.2, wide), mix(9.6, 7.9, wide), 0],
     fov: mix(52, 42, wide)
   };
 }
