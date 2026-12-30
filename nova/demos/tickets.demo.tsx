@@ -10,7 +10,7 @@ export default function Tickets() {
 
   return (
     <div class="demo">
-      <p>Seats, at $14 each</p>
+      <p>Seats for tonight, $14 each</p>
       <output>{seats()}</output>
       <p>Total to pay</p>
       <output>${total()}</output>

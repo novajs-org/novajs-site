@@ -87,6 +87,7 @@ function Stage(props: { demo: Demo }) {
   return (
     <div class="stage" id="live-panel" role="tabpanel" aria-label={file}>
       <div class="stage-result">
+       <div class="panel">
         <div class="stage-demo" ref={result}>
           <View />
         </div>
@@ -101,6 +102,7 @@ function Stage(props: { demo: Demo }) {
           </Show>
           <span>The component has run {plural(components(), "time", "times")}.</span>
         </p>
+       </div>
       </div>
       <pre class="stage-code" tabindex="0" aria-label={`Source of ${file}`}>
         <code>

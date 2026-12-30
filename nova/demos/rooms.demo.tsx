@@ -3,9 +3,9 @@ import { createStore, For } from "@nova_js/core";
 
 export default function Rooms() {
   const [rooms, setRooms] = createStore([
-    { name: "Kitchen", degrees: 19 },
-    { name: "Bedroom", degrees: 17 },
-    { name: "Studio", degrees: 21 }
+    { name: "Dome", degrees: 19 },
+    { name: "Library", degrees: 17 },
+    { name: "Workshop", degrees: 21 }
   ]);
 
   return (
