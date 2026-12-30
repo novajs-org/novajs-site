@@ -51,7 +51,7 @@ function createStars(count: number, small: boolean): Star[] {
     .sort(across)
     .map((sky, i) => {
       // Phones have no empty sky, so there the logo takes the place of the headline.
-      const [x, y, scale] = small ? [0.47, 0.485, 0.44] : [0.46, 0.52, 0.33];
+      const [x, y, scale] = small ? [0.47, 0.485, 0.44] : [0.67, 0.5, 0.26];
       const logo = { x: x + (mark[i].x - 0.5) * scale, y: y + (mark[i].y - 0.55) * scale };
       const style = ({ x, y }: Spot, size: number, glow: number) =>
         `--x:${(x * 100).toFixed(2)};--y:${(y * 100).toFixed(2)};--s:${size.toFixed(2)}px;--o:${glow.toFixed(2)}`;
