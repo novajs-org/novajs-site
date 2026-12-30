@@ -13,18 +13,19 @@ export type Report = {
 
 type Result = Report & { changed: number };
 
-/** Where star `index` sits in the round chart, and how big it is. Both charts use it, so the two skies match. */
+/** Where star `index` sits in its half of the sky, and how big it is. Both charts use it, so the two skies match. */
 export function spot(index: number) {
   const chance = (seed: number) => {
     const n = Math.sin(index * 127.1 + seed * 311.7) * 43758.5453;
     return n - Math.floor(n);
   };
-  const angle = index * 2.39996 + (chance(1) - 0.5) * 0.9;
-  const reach = Math.sqrt((index + 0.6) / STARS) * 41 + (chance(2) - 0.5) * 5;
+  // One star to a cell of a 12 by 8 grid, moved about inside it, so the sky is even without looking ruled.
+  const column = index % 12;
+  const row = Math.floor(index / 12);
   return {
-    left: `${(50 + Math.cos(angle) * reach).toFixed(2)}%`,
-    top: `${(50 + Math.sin(angle) * reach).toFixed(2)}%`,
-    "--s": (0.55 + chance(3) * 0.75).toFixed(2)
+    left: `${(((column + 0.5 + (chance(1) - 0.5) * 0.8) / 12) * 100).toFixed(2)}%`,
+    top: `${(((row + 0.5 + (chance(2) - 0.5) * 0.8) / 8) * 100).toFixed(2)}%`,
+    "--s": (0.5 + chance(3) ** 2 * 0.9).toFixed(2)
   };
 }
 
@@ -46,14 +47,14 @@ const ReactChart = memo(function ReactChart({ connect }: { connect: (change: (in
 // Violet reaches each star in the order its code ran, so React's work is seen crossing the whole sky.
 function flash(chart: HTMLElement, indexes: number[]) {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const lit = { backgroundColor: "var(--nova)", boxShadow: "0 0 14px 3px var(--glow)" };
+  const lit = { backgroundColor: "#b9a8ff", boxShadow: "0 0 9px 2px #7c5cff", opacity: 1 };
   indexes
     .filter(index => index >= 0)
     .forEach((index, order) =>
       chart.children[index]?.animate(
         [
-          { ...lit, scale: still ? 1 : 1.7, offset: 0 },
-          { ...lit, scale: 1, offset: still ? 0.99 : 0.35 },
+          { ...lit, scale: still ? 1 : 2.2, offset: 0 },
+          { ...lit, scale: 1.5, offset: still ? 0.99 : 0.35 },
           {}
         ],
         { duration: 1500, delay: still ? 0 : order * 7, easing: "ease-out", fill: "backwards" }

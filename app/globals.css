@@ -796,80 +796,116 @@ button:disabled {
 
 /* React and NovaJS */
 
+/* One picture of the night sky, cut down the middle. Each <i> is one component. */
 .compare {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 32px clamp(24px, 4vw, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  aspect-ratio: 16 / 9;
+  max-height: 780px;
+  width: 100%;
+  border-radius: 30px;
+  background: #0a1430 url("../scene/stills/sky.webp") 50% 100% / cover;
+  overflow: hidden;
+}
+
+.compare::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(4 9 22 / 0) 56%, rgb(4 9 22 / 0.82) 92%);
+  content: "";
+  pointer-events: none;
 }
 
 .compare figure {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
+  grid-template-rows: 54% minmax(0, 1fr);
   margin: 0;
-  text-align: center;
+  padding: 0 clamp(18px, 3vw, 48px);
 }
 
-/* A round star chart. Each <i> is one component. */
+.compare figure + figure {
+  border-left: 1px solid rgb(255 255 255 / 0.2);
+}
+
 .chart {
   position: relative;
-  width: min(100%, 380px);
-  border-radius: 50%;
+  margin-top: clamp(54px, 5.4vw, 84px);
   container-type: inline-size;
-  aspect-ratio: 1;
-  background: radial-gradient(#0d1c3b, #050a17 72%);
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.16),
-    0 0 0 14px #060b16,
-    0 0 0 15px rgb(255 255 255 / 0.1),
-    inset 0 0 70px 12px rgb(0 0 0 / 0.7);
 }
 
 .chart i {
   position: absolute;
-  width: calc(var(--s) * 2.7cqw);
-  height: calc(var(--s) * 2.7cqw);
-  margin: calc(var(--s) * -1.35cqw);
+  width: max(3px, calc(var(--s) * 1.25cqw));
+  height: max(3px, calc(var(--s) * 1.25cqw));
+  margin: calc(var(--s) * -0.62cqw);
   border-radius: 50%;
-  background: #7187b3;
+  background: #dfe8fb;
+  box-shadow: 0 0 8px 1px rgb(190 210 255 / 0.5);
+  opacity: 0.86;
 }
 
 .chart i[data-bright] {
   background: #fff;
-  box-shadow: 0 0 12px 2px rgb(255 255 255 / 0.55);
+  box-shadow:
+    0 0 6px 2px #fff,
+    0 0 26px 9px rgb(200 220 255 / 0.75);
+  opacity: 1;
+  scale: 1.7;
 }
 
 .compare figcaption {
-  margin-top: 34px;
+  align-self: end;
+  padding-bottom: 8px;
+  color: #fff;
+  text-shadow: 0 1px 14px rgb(3 8 20 / 0.6);
 }
 
 .compare figcaption span {
-  display: block;
-  color: var(--soft);
-  font-size: 20px;
+  position: absolute;
+  top: clamp(18px, 2.2vw, 32px);
+  left: clamp(18px, 3vw, 48px);
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 500;
 }
 
 .compare figcaption b {
   display: block;
-  font-size: clamp(64px, 8vw, 128px);
+  font-size: clamp(44px, 7vw, 112px);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.045em;
-  line-height: 1.05;
+  line-height: 1;
 }
 
 .compare figcaption p {
   min-height: 3.1em;
-  max-width: 15em;
-  margin: 4px auto 0;
-  color: var(--soft);
+  max-width: 17em;
+  margin-top: 6px;
+  color: #dde6f3;
+}
+
+/* The right half mirrors the left, which also keeps its words off the dome. */
+.compare figure + figure figcaption {
+  text-align: right;
+}
+
+.compare figure + figure figcaption span {
+  right: clamp(18px, 3vw, 48px);
+  left: auto;
+}
+
+.compare figure + figure figcaption p {
+  margin-left: auto;
 }
 
 .compare .main-button {
-  grid-area: 1 / 2;
-  align-self: start;
-  margin-top: clamp(130px, 12vw, 165px);
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: 8px 0 clamp(18px, 2.4vw, 34px);
 }
 
 /* Control room */
@@ -1153,41 +1189,19 @@ input[type="range"]::-moz-range-thumb {
   color: #ffc28a;
 }
 
-/* Sunrise: the night sky lightens down the page until it is the colour of the day below. The picture sits in it. */
+/* Sunrise */
 
 .daybreak {
-  --band: clamp(130px, 15vw, 240px);
-  padding: var(--band) var(--gutter) clamp(24px, 3vw, 48px);
-  background: linear-gradient(#0a1a3a, #173f78 20%, #4c8cce 46%, #a5cbe9 70%, #f3f7f9);
+  background: linear-gradient(#0a1a3a, #3f86cc 24%);
   overflow: hidden;
-}
-
-.daybreak-picture {
-  position: relative;
-  z-index: 2;
-  max-width: 1280px;
-  margin: 0 auto;
-  border-radius: 30px;
-  overflow: hidden;
-  box-shadow: 0 40px 80px -40px rgb(10 26 58 / 0.55);
 }
 
 .daybreak img {
   display: block;
   width: 100%;
-  height: clamp(240px, 34vw, 540px);
+  height: clamp(300px, 40vw, 720px);
   object-fit: cover;
-}
-
-/* The night breaks into squares at the top of that sky. */
-.dissolve {
-  position: absolute;
-  z-index: 1;
-  top: -1px;
-  left: 0;
-  width: 100%;
-  height: calc(var(--band) * 1.25);
-  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 24%);
 }
 
 .day .section:first-child {
@@ -1638,13 +1652,13 @@ input[type="range"]::-moz-range-thumb {
   clip-path: inset(-80px -80px round 30px);
 }
 
-/* The two charts come in from either side and meet. */
+/* The two halves of the sky drift in from either side and meet. */
 #compare {
   overflow-x: clip;
 }
 
-.motion .meet figure {
-  opacity: calc(0.15 + var(--p, 1) * 0.85);
+.motion .meet .chart {
+  opacity: var(--p, 1);
   translate: calc((1 - var(--p, 1)) * var(--from)) 0;
 }
 
@@ -1964,30 +1978,35 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .compare {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 28px 30px;
+    aspect-ratio: auto;
+    min-height: 600px;
+    max-height: none;
+    border-radius: 24px;
+    background-position: 64% 100%;
   }
 
-  .chart {
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.16),
-      0 0 0 7px #060b16,
-      0 0 0 8px rgb(255 255 255 / 0.1),
-      inset 0 0 40px 6px rgb(0 0 0 / 0.7);
+  .compare figure {
+    grid-template-rows: 250px minmax(0, 1fr);
+    padding: 0 14px;
   }
 
-  .compare figcaption {
-    margin-top: 26px;
+  .compare figcaption span {
+    left: 14px;
+  }
+
+  .compare figure + figure figcaption span {
+    right: 14px;
   }
 
   .compare figcaption p {
-    font-size: 16px;
+    min-height: 4.6em;
+    font-size: 15px;
+    line-height: 1.4;
   }
 
   .compare .main-button {
-    grid-area: auto / 1 / auto / -1;
-    margin-top: 0;
+    justify-self: stretch;
+    margin: 6px 14px 14px;
   }
 
   .start-scene {

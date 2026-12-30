@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Compare } from "../components/chart";
 import { Footer, Header } from "../components/chrome";
 import { Code } from "../components/code";
-import { Dissolve } from "../components/dissolve";
 import { InstallCommand } from "../components/install-command";
 import { Island } from "../components/island";
 import { Motion } from "../components/motion";
@@ -188,10 +187,7 @@ export default function Home() {
         </div>
 
         <div className="daybreak" data-scroll="1.1">
-          <Dissolve />
-          <div className="daybreak-picture">
-            <Image src={sunrise} alt="The observatory at sunrise" sizes="(min-width: 1400px) 1280px, 100vw" />
-          </div>
+          <Image src={sunrise} alt="The observatory at sunrise" sizes="100vw" />
         </div>
 
         <div className="day">

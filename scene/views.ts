@@ -18,6 +18,8 @@ export const views = {
   dome: (): View => ({ position: [2.4, 6.6, 9.5], target: [7.6, 7.3, -2], fov: 40 }),
   lake: (): View => ({ position: [-15, 2.4, 19], target: [-1, 4.4, -6], fov: 42 }),
   wide: (): View => ({ position: [-3, 5.5, 32], target: [2, 6.4, 0], fov: 34 }),
+  // Mostly sky, for the two star charts.
+  sky: (): View => ({ position: [-2, 4.6, 36], target: [2, 13.5, 0], fov: 40 }),
   control: (aspect: number): View => ({
     position: [aspect < 1 ? 5 : 0, 6.2, aspect < 1 ? 34 : 23],
     target: aspect < 1 ? [7.8, 5.2, -2] : [3, 6.4, -2],
