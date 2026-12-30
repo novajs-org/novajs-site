@@ -1,0 +1,11 @@
+createEffect(
+  () => count(),               // what to watch
+  value => {                   // what to do
+    document.title = `${value} stars`;
+  }
+);
+
+onSettled(() => {
+  const id = setInterval(tick, 1000);
+  return () => clearInterval(id);
+});

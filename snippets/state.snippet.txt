@@ -1,0 +1,8 @@
+const [stars, setStars] = createSignal(0);
+const label = createMemo(() => `${stars()} stars`);
+
+const [rooms, setRooms] = createStore([
+  { name: "Dome", degrees: 19 }
+]);
+
+setRooms(list => { list[0].degrees++; });

@@ -1,0 +1,10 @@
+// vite.config.ts
+export default defineConfig({
+  plugins: [nova({ start: true, ssr: true })]
+});
+
+// Anywhere in your app
+async function starsTonight() {
+  "use server";
+  return db.count("stars");
+}

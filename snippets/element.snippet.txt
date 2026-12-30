@@ -1,0 +1,10 @@
+import { customElement } from "@nova_js/element";
+
+customElement("star-counter", { step: 1 }, props => {
+  const [count, setCount] = createSignal(0);
+  return (
+    <button onClick={() => setCount(c => c + props.step)}>
+      {count()} stars
+    </button>
+  );
+});

@@ -1,0 +1,5 @@
+import { transform } from "@nova_js/compiler";
+
+const { code } = transform(source, {
+  filename: "App.jsx"
+});

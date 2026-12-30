@@ -1,0 +1,9 @@
+const photo = createMemo(() => fetchPhoto(target()));
+
+<Errored fallback={(err, reset) => (
+  <button onClick={reset}>Try again</button>
+)}>
+  <Loading fallback={<p>Opening the dome</p>}>
+    <img src={photo().url} alt={photo().title} />
+  </Loading>
+</Errored>

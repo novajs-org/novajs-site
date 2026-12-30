@@ -1,0 +1,11 @@
+const list = (
+  <For each={rooms}>
+    {room => <li>{room.name}: {room.degrees}</li>}
+  </For>
+);
+
+const greeting = (
+  <Show when={user()} fallback={<Login />}>
+    {u => <Profile user={u()} />}
+  </Show>
+);

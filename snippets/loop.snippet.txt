@@ -1,0 +1,5 @@
+// The scene is given a function to call.
+// It never imports a component.
+const scene = createScene(canvas, {
+  onStats: setStats
+});

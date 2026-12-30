@@ -1,0 +1,9 @@
+// npm i @nova_js/core @nova_js/web
+// npm i -D vite @nova_js/vite-plugin
+
+import { defineConfig } from "vite";
+import nova from "@nova_js/vite-plugin";
+
+export default defineConfig({
+  plugins: [nova()]
+});

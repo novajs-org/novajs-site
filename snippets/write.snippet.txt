@@ -1,0 +1,4 @@
+function Tonight() {
+  const [stars, setStars] = createSignal(0);
+  return <output>{stars()}</output>;
+}

@@ -1,0 +1,14 @@
+import { createSignal } from "@nova_js/core";
+import { render } from "@nova_js/web";
+
+function Counter() {
+  const [count, setCount] = createSignal(0);
+
+  return (
+    <button onClick={() => setCount(c => c + 1)}>
+      {count()}
+    </button>
+  );
+}
+
+render(() => <Counter />, document.getElementById("app"));

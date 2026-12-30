@@ -1,0 +1,11 @@
+export const Router = createRouter({
+  routes: [
+    { path: "/", component: Home },
+    { path: "/stars/:id", component: Star },
+    { path: "*404", component: NotFound }
+  ]
+});
+
+export const { paths } = Router;
+
+<a href={paths.stars(7)}>Vega</a>

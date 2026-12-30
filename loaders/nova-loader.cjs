@@ -2,6 +2,7 @@
 // *.nova.tsx  a NovaJS component.
 // *.demo.tsx  the same, plus a call at every line that runs, and the source as tokens.
 //             The page shows that source, so the code on screen is the code running.
+// *.snippet.txt  code that is only shown, as the same tokens.
 const babel = require("@babel/core");
 const { parse } = require("@babel/parser");
 
@@ -54,8 +55,12 @@ function kindOf(token) {
   return "quiet";
 }
 
+const plain = source => source.split("\n").map(line => (line ? [["name", line]] : []));
+
 function tokenize(source) {
-  const { tokens } = parse(source, { sourceType: "module", plugins: ["jsx", "typescript"], tokens: true });
+  // Shell commands have no syntax worth marking.
+  if (source.startsWith("npm ")) return plain(source);
+  const { tokens } = parse(source, { sourceType: "module", plugins: ["jsx", "typescript"], tokens: true, errorRecovery: true });
   const lines = [[]];
   const push = (text, kind) =>
     text.split("\n").forEach((part, i) => {
@@ -73,6 +78,7 @@ function tokenize(source) {
 }
 
 module.exports = function novaLoader(input) {
+  if (this.resourcePath.endsWith(".snippet.txt")) return `export const lines = ${JSON.stringify(tokenize(input.trimEnd()))};`;
   const done = this.async();
   const demo = this.resourcePath.endsWith(".demo.tsx");
   const source = demo ? input.replace(PRAGMA, "").trimEnd() : input;

@@ -1,0 +1,3 @@
+setStars(1);
+// One text node changes.
+// Tonight() does not run again.

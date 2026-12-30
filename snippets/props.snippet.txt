@@ -1,0 +1,7 @@
+// Pass the value, by calling the signal.
+<Seat number={seat()} />
+
+// Read it from props where you use it.
+function Seat(props) {
+  return <b>{props.number}</b>;
+}
