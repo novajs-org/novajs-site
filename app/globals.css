@@ -1189,11 +1189,37 @@ input[type="range"]::-moz-range-thumb {
   color: #ffc28a;
 }
 
-/* Sunrise */
+/* Sunrise: the night sky lightens over a long stretch until it is the blue at the top of the picture,
+   and the stars thin out on the way. */
 
 .daybreak {
-  background: linear-gradient(#0a1a3a, #3f86cc 24%);
+  --band: clamp(220px, 28vw, 460px);
+  padding-top: var(--band);
+  background: linear-gradient(
+    #0a1a3a,
+    #0f2550 calc(var(--band) * 0.25),
+    #1c4585 calc(var(--band) * 0.55),
+    #3271bb calc(var(--band) * 0.8),
+    #4287cb var(--band)
+  );
   overflow: hidden;
+}
+
+.daybreak::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--band);
+  background: var(--dust);
+  content: "";
+  mask-image: linear-gradient(#000, transparent 85%);
+  pointer-events: none;
+}
+
+/* Grain would show as an edge where the picture starts. */
+.daybreak::after {
+  display: none;
 }
 
 .daybreak img {
@@ -1201,7 +1227,8 @@ input[type="range"]::-moz-range-thumb {
   width: 100%;
   height: clamp(300px, 40vw, 720px);
   object-fit: cover;
-  mask-image: linear-gradient(transparent, #000 24%);
+  object-position: 50% 0;
+  mask-image: linear-gradient(transparent, #000 14%);
 }
 
 .day .section:first-child {
